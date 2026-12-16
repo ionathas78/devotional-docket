@@ -51,6 +51,13 @@ export function render(record,target){
     const reference = node("p");
     reference.append(linkedText(block.text, block.href));
     fragment.append(reference);
+    if (Array.isArray(block.passage) && block.passage.length) {
+     const passage = node("blockquote");
+     for (const verse of block.passage) {
+      passage.append(node("p", verse));
+     }
+     fragment.append(passage);
+    }
     break;
    }
    case "references": {
