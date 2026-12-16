@@ -1,0 +1,45 @@
+{
+  "id": "a79d890b-24e1-4833-972b-c3db7d46b147",
+  "title": "Peacemaking",
+  "date": "2026-12-16",
+  "blocks": [
+    {
+      "type": "image",
+      "src": "https://images.unsplash.com/photo-1621450486981-3130d0bca789?auto=format&fit=crop&w=1400&q=80",
+      "alt": "A wooden footbridge crossing a creek in a green forest."
+    },
+    {
+      "type": "quote",
+      "text": "“Of things some are in our power, and others are not.”",
+      "source": "Epictetus, Enchiridion §1",
+      "sourceUrl": "https://adfonteslibrary.org/work-epictetus-enchiridion"
+    },
+    {
+      "type": "paragraph",
+      "text": "You can spend a long time rehearsing the sentence that will finally make someone understand. Underneath the rehearsal there may be a simple wish. You want things to be warm between you again. Epictetus names the limit you run up against when you try to decide how the other person will receive you. Paul recognizes that limit in Romans and gives you something to do within it. Seek peace as far as it depends on you, and leave judgment with God. Paul even imagines feeding an enemy. The other person’s hunger still matters when their opinion of you is beyond your reach."
+    },
+    {
+      "type": "paragraph",
+      "text": "Jacob could walk toward Esau. The embrace was Esau’s to give. There’s room in that scene for both the courage it takes to approach and the freedom of the person you approach. If a strained conversation comes to mind today, ask what part of it you can honestly tend. You might owe a plain apology for one thing you said. You might need to come back to the conversation later, when you can disagree without trying to win. Paul’s counsel to Timothy makes room for correction offered with kindness. Take the step you can take with a clear conscience, then give the other person time to answer in their own words."
+    },
+    {
+      "type": "reference",
+      "text": "Romans 12:17–21 (NABRE)",
+      "href": "https://bible.usccb.org/bible/romans/12"
+    },
+    {
+      "type": "references",
+      "title": "Additional References",
+      "items": [
+        {
+          "text": "Genesis 33:1–11 (NABRE)",
+          "href": "https://bible.usccb.org/bible/genesis/33"
+        },
+        {
+          "text": "2 Timothy 2:22–26 (NABRE)",
+          "href": "https://bible.usccb.org/bible/2timothy/2"
+        }
+      ]
+    }
+  ]
+}
