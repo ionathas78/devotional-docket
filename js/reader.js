@@ -20,7 +20,20 @@ export function render(record,target){
  if(record.date){const date=node("time",record.date);date.dateTime=record.date;fragment.append(date);}
  for(const block of record.blocks){
   switch(block.type){
-   case "paragraph":fragment.append(node("p",block.text));break;
+   case "paragraph": {
+    const paragraph = node("p", block.text);
+    if (Array.isArray(block.parts)) {
+     for (const part of block.parts) {
+      if (typeof part === "string") {
+       paragraph.append(document.createTextNode(part));
+      } else if (typeof part?.text === "string") {
+       paragraph.append(linkedText(part.text, part.href));
+      }
+     }
+    }
+    fragment.append(paragraph);
+    break;
+   }
    case "heading":fragment.append(node("h2",block.text));break;
    case "quote": {
     const quote = node("blockquote");
