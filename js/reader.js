@@ -1,4 +1,19 @@
 function node(tag,text){const el=document.createElement(tag);if(text!==undefined)el.textContent=text;return el;}
+function linkedText(text, href) {
+ if (typeof href === "string") {
+  try {
+   const url = new URL(href);
+   if (url.protocol === "http:" || url.protocol === "https:") {
+    const link = node("a", text);
+    link.href = url.href;
+    return link;
+   }
+  } catch {
+   // Keep the source readable if its URL is malformed.
+  }
+ }
+ return document.createTextNode(text);
+}
 export function render(record,target){
  const fragment=document.createDocumentFragment();
  fragment.append(node("h1",record.title));
@@ -7,9 +22,43 @@ export function render(record,target){
   switch(block.type){
    case "paragraph":fragment.append(node("p",block.text));break;
    case "heading":fragment.append(node("h2",block.text));break;
-   case "quote":{const quote=node("blockquote");quote.append(node("p",block.text));if(block.source)quote.append(node("cite",block.source));fragment.append(quote);break;}
+   case "quote": {
+    const quote = node("blockquote");
+    quote.append(node("p", block.text));
+    if (block.source) {
+     const citation = node("cite");
+     citation.append(linkedText(block.source, block.sourceUrl));
+     quote.append(citation);
+    }
+    fragment.append(quote);
+    break;
+   }
    case "image":{const url=new URL(block.src,location.href);if(!["http:","https:"].includes(url.protocol))break;const figure=node("figure");const img=node("img");img.src=url.href;img.alt=block.alt||"";figure.append(img);if(block.caption)figure.append(node("figcaption",block.caption));fragment.append(figure);break;}
-   case "references":{const section=node("section");section.append(node("h2",block.title||"References"));const list=node("ul");for(const item of block.items||[])list.append(node("li",item));section.append(list);fragment.append(section);break;}
+   case "reference": {
+    const reference = node("p");
+    reference.append(linkedText(block.text, block.href));
+    fragment.append(reference);
+    break;
+   }
+   case "references": {
+    const section = node("section");
+    section.append(node("h2", block.title || "References"));
+    const list = node("ul");
+    for (const item of block.items || []) {
+     const entry = node("li");
+     if (typeof item === "string") {
+      entry.textContent = item;
+     } else if (typeof item?.text === "string") {
+      entry.append(linkedText(item.text, item.href));
+     } else {
+      continue;
+     }
+     list.append(entry);
+    }
+    section.append(list);
+    fragment.append(section);
+    break;
+   }
   }
  }
  target.replaceChildren(fragment);
